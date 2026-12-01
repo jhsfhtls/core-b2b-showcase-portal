@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0.0",
+  "project": "core-b2b-showcase-portal",
+  "target_hosting": "Cloudflare Pages",
+  "phases": {
+    "00": { "status": "pending", "title": "ADRs, Schemas & Snapshot Exporter", "pr": null },
+    "01": { "status": "pending", "title": "Static Export & POP_T_178 Shield", "pr": null },
+    "02": { "status": "pending", "title": "GTM Funnel, P01..P10 Configurator & Decimal Simulator", "pr": null },
+    "03": { "status": "pending", "title": "Dual PortalDataProvider & DuckDB-Wasm Worker", "pr": null },
+    "04": { "status": "pending", "title": "Live Demo Sandbox Tabs 1, 2 and 3", "pr": null },
+    "05": { "status": "pending", "title": "Live Demo Sandbox Tabs 4 and 5 + PWA Offline-First", "pr": null },
+    "06": { "status": "pending", "title": "CI/CD Cloudflare Pages & Core Integration", "pr": null }
+  }
+}
