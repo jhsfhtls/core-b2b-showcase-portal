@@ -1,0 +1,74 @@
+{
+  "lineage_edges": [
+    {
+      "source": "bronze_erp_orders",
+      "target": "silver_orders_cleansed"
+    },
+    {
+      "source": "bronze_public_cnae",
+      "target": "silver_entities_enriched"
+    },
+    {
+      "source": "silver_orders_cleansed",
+      "target": "gold_fct_revenue_orders"
+    },
+    {
+      "source": "silver_entities_enriched",
+      "target": "gold_dim_customers_lgpd"
+    }
+  ],
+  "lineage_nodes": [
+    {
+      "contract_enforced": false,
+      "id": "bronze_erp_orders",
+      "layer": "bronze",
+      "sla_hours": 24
+    },
+    {
+      "contract_enforced": false,
+      "id": "bronze_public_cnae",
+      "layer": "bronze",
+      "sla_hours": 24
+    },
+    {
+      "contract_enforced": true,
+      "id": "silver_orders_cleansed",
+      "layer": "silver",
+      "sla_hours": 12
+    },
+    {
+      "contract_enforced": true,
+      "id": "silver_entities_enriched",
+      "layer": "silver",
+      "sla_hours": 12
+    },
+    {
+      "contract_enforced": true,
+      "id": "gold_fct_revenue_orders",
+      "layer": "gold",
+      "sla_hours": 6
+    },
+    {
+      "contract_enforced": true,
+      "id": "gold_dim_customers_lgpd",
+      "layer": "gold",
+      "sla_hours": 6
+    }
+  ],
+  "odcs_standard": "ODCS v3.1",
+  "sample_odcs_contract": {
+    "apiVersion": "v3.1.0",
+    "dataset": "gold_fct_revenue_orders",
+    "freshnessSlaHours": 6,
+    "kind": "DataContract",
+    "piiColumnsBlocked": [
+      "cpf_raw",
+      "email",
+      "telefone"
+    ],
+    "primaryKey": [
+      "order_id"
+    ]
+  },
+  "schema_version": "1.0.0"
+}

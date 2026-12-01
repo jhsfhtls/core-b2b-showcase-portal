@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "is_demo_placeholder": true,
+  "environment_banner": "[AMBIENTE DE DEMONSTRAÇÃO TÉCNICA — CONFIGURAR IDENTIDADE JURÍDICA ANTES DE PRODUÇÃO COMERCIAL]",
+  "legal_name": "Consultoria C.O.R.E. Demonstração Técnica LTDA [DEMO]",
+  "trade_name": "C.O.R.E. B2B Showcase Portal [DEMO]",
+  "cnpj": "00.000.000/0000-00 [DEMO]",
+  "physical_address": "Endereço comercial configurável via PORTAL_LEGAL_CONFIG_PATH — Manaus/AM, Brasil [DEMO]",
+  "sac_email": "sac@demo.invalid",
+  "dpo_name": "Encarregado de Dados (DPO) [DEMO]",
+  "dpo_email": "privacidade@demo.invalid",
+  "policy_version": "1.0.0",
+  "effective_date": "2026-12-01",
+  "jurisdiction": "Manaus/AM, Brasil"
+}
