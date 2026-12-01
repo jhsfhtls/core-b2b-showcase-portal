@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-01T00:00:00Z",
+  "source_mode": "siblings",
+  "budget_bytes": 5242880,
+  "total_bytes": 40380,
+  "artifacts": [
+    {
+      "name": "dbt_ast_lineage",
+      "path": "dbt_ast_lineage.parquet",
+      "format": "parquet_zstd",
+      "rows": 25,
+      "bytes": 10320,
+      "sha256": "56a961ff5fe0a227848109f7f32f7e13cc1207f62e35cd6e7e4ed7f1f1f3aab9"
+    },
+    {
+      "name": "dbt_odcs_contracts",
+      "path": "dbt_odcs_contracts.json",
+      "format": "json",
+      "rows": 6,
+      "bytes": 1557,
+      "sha256": "ef23f60285a25977b774bc2ed1205255e761baa6ee562816139bf4d73a84fb52"
+    },
+    {
+      "name": "finops_dre_waterfall",
+      "path": "finops_dre_waterfall.parquet",
+      "format": "parquet_zstd",
+      "rows": 9,
+      "bytes": 3684,
+      "sha256": "533faf8370d7e9f39cee7d28709db80ad96f3741af4f5349e5789362e25a4632"
+    },
+    {
+      "name": "ops_sla_burn_rate",
+      "path": "ops_sla_burn_rate.parquet",
+      "format": "parquet_zstd",
+      "rows": 7,
+      "bytes": 5320,
+      "sha256": "f76d92c110ae6fded78080dbaa7447513ef8be37a4dbaef424faefdebd074bb7"
+    },
+    {
+      "name": "public_data_catalog",
+      "path": "public_data_catalog.parquet",
+      "format": "parquet_zstd",
+      "rows": 114,
+      "bytes": 13837,
+      "sha256": "f046fb8d5bebc554bd515b4b8f9647d9e0c4e70c28d7cbe76cef46ee03f3b8a5"
+    },
+    {
+      "name": "semantic_nl2sql_catalog",
+      "path": "semantic_nl2sql_catalog.parquet",
+      "format": "parquet_zstd",
+      "rows": 8,
+      "bytes": 5662,
+      "sha256": "4b0ff8074ba90698d506e2e2de9c67823d5cf98a311a9a9f8dd4ab8fe8e4d25d"
+    }
+  ]
+}
