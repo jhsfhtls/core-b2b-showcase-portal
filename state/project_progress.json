@@ -8,7 +8,7 @@
     "02": { "status": "completed", "title": "GTM Funnel, P01..P10 Configurator & Decimal Simulator", "pr": "PR #3 (merged)" },
     "03": { "status": "completed", "title": "Dual PortalDataProvider & DuckDB-Wasm Worker", "pr": "PR #4 (merged)" },
     "04": { "status": "completed", "title": "Live Demo Sandbox Tabs 1, 2 and 3", "pr": "PR #5 (merged)" },
-    "05": { "status": "completed", "title": "Live Demo Sandbox Tabs 4 and 5 + PWA Offline-First", "pr": "PR #6 (feat/phase-05-sandbox-tabs-4-5-pwa-offline)" },
-    "06": { "status": "pending", "title": "CI/CD Cloudflare Pages & Core Integration", "pr": null }
+    "05": { "status": "completed", "title": "Live Demo Sandbox Tabs 4 and 5 + PWA Offline-First", "pr": "PR #6 (merged)" },
+    "06": { "status": "completed", "title": "CI/CD Cloudflare Pages & Core Integration", "pr": "PR #7 (feat/phase-06-cicd-cloudflare-pages-docs)" }
   }
 }
