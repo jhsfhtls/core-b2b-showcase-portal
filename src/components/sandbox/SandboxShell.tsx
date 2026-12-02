@@ -7,14 +7,18 @@ import { StaticDuckDbWasmProvider } from "@/lib/providers/staticDuckDbProvider";
 import { Tab1PublicData } from "./Tab1PublicData";
 import { Tab2FinOps } from "./Tab2FinOps";
 import { Tab3DbtGovernance } from "./Tab3DbtGovernance";
+import { Tab4OpsSla } from "./Tab4OpsSla";
+import { Tab5SemanticNL2SQL } from "./Tab5SemanticNL2SQL";
 import { TruthfulnessBadge } from "./TruthfulnessBadge";
 
-type ActiveTab = "public_data" | "finops" | "dbt_dataops";
+type ActiveTab = "public_data" | "finops" | "dbt_dataops" | "ops_sla" | "semantic_bi";
 
 const TABS: Array<{ id: ActiveTab; label: string }> = [
   { id: "public_data", label: "1. Fontes Públicas (114)" },
   { id: "finops", label: "2. FinOps DECIMAL(18,4)" },
   { id: "dbt_dataops", label: "3. Auditor SQL AST & ODCS" },
+  { id: "ops_sla", label: "4. Torre SRE & Burn-Rate" },
+  { id: "semantic_bi", label: "5. NL2SQL, DAX & PWA Offline" },
 ];
 
 export function SandboxShell() {
@@ -121,9 +125,6 @@ export function SandboxShell() {
             </button>
           );
         })}
-        <span className="inline-flex items-center rounded-lg border border-border-subtle bg-void px-3 py-2 text-xs text-text-secondary">
-          Abas 4 e 5 + PWA Offline-First (Fase 05)
-        </span>
       </div>
 
       {!activated ? (
@@ -149,6 +150,8 @@ export function SandboxShell() {
           {activeTab === "public_data" && <Tab1PublicData provider={provider} onModeUpdate={handleModeUpdate} />}
           {activeTab === "finops" && <Tab2FinOps provider={provider} onModeUpdate={handleModeUpdate} />}
           {activeTab === "dbt_dataops" && <Tab3DbtGovernance provider={provider} onModeUpdate={handleModeUpdate} />}
+          {activeTab === "ops_sla" && <Tab4OpsSla provider={provider} onModeUpdate={handleModeUpdate} />}
+          {activeTab === "semantic_bi" && <Tab5SemanticNL2SQL provider={provider} onModeUpdate={handleModeUpdate} />}
         </div>
       )}
     </section>

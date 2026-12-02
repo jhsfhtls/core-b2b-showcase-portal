@@ -24,6 +24,7 @@ export const metadata: Metadata = {
   title: "C.O.R.E. B2B Showcase Portal — Engenharia de Dados, IA e Arquitetura",
   description:
     "Portal institucional B2B Open-Core com vitrine componível P01..P10, Sandbox analítico client-side via DuckDB-Wasm e blindagem POP_T_178.",
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
