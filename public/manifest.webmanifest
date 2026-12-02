@@ -1,0 +1,10 @@
+{
+  "name": "C.O.R.E. B2B Showcase Portal",
+  "short_name": "CORE Portal",
+  "description": "Portal institucional B2B, Sandbox DuckDB-Wasm e Showcase Field Service Offline-First (POP_T_122).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1F1926",
+  "theme_color": "#7C3AED",
+  "lang": "pt-BR"
+}

@@ -12,6 +12,7 @@ const MIME_TYPES = {
   ".json": "application/json; charset=utf-8",
   ".woff2": "font/woff2",
   ".wasm": "application/wasm",
+  ".webmanifest": "application/manifest+json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".parquet": "application/octet-stream",
