@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-and-static-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python validation dependencies
+        run: python -m pip install --no-cache-dir pyarrow==25.0.1 pyyaml==6.0.3 pytest==9.1.1
+
+      - name: Run snapshot seed parity, budget, legal gate & pytest
+        run: |
+          python scripts/export_public_snapshots.py --force-seed --output-dir /tmp/ci_snapshots
+          python scripts/check_snapshot_budget.py --snapshots-dir /tmp/ci_snapshots
+          python scripts/check_snapshot_budget.py --snapshots-dir public/snapshots
+          python scripts/verify_prod_legal_ready.py
+          PYTHONPATH=. pytest tests/python -v
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install Node dependencies & cache DuckDB-Wasm assets
+        run: npm ci
+
+      - name: Typecheck & static export build
+        run: |
+          npm run typecheck
+          npm run build
+
+      - name: Run Vitest unit suite
+        run: npm run test:unit
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E & axe-core WCAG 2.2 AA suite
+        run: npm run test:e2e
