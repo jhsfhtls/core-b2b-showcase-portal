@@ -1,29 +1,53 @@
 # core-b2b-showcase-portal
 
-Portal Web Institucional B2B Open-Core, Sandbox Analítico Dual (`$0/mês` via Static Edge + DuckDB-Wasm Worker vs. Live Local Engine `127.0.0.1`), Showcase PWA Offline-First (`POP_T_122`) e Blindagem `POP_T_178` (17/17 LGPD, WCAG 2.2 AA, LBI Art. 63 & CDC).
+> **B2B Analytics Showcase Portal & Offline-First PWA:** Dual Analytical Sandbox (`$0/month` Static Edge + DuckDB-Wasm Web Worker vs. Local FastAPI Engine `127.0.0.1`) with strict LGPD consent isolation and WCAG 2.2 AA accessibility (`Next.js`, `TypeScript`, `DuckDB-Wasm`, `Python`).
 
-## Arquitetura & Documentação
-- [Arquitetura & Diagrama Mermaid](docs/ARCHITECTURE.md)
-- [Guia de Deploy `$0/mês` (Cloudflare Pages / Vercel / Hostinger)](docs/DEPLOY_CLOUDFLARE_PAGES.md)
-- [Inventário de Licenças de Ativos (Lei 9.610/1998)](docs/ASSET_LICENSES.md)
+---
 
-## Quickstart Local
+## 1. Architecture & Dual Sandbox Flow
+
+```mermaid
+flowchart LR
+    EXP["Synthetic Snapshot Exporter (seed=42, Python/PyArrow)"] --> GATE["Budget & Legal Readiness Gates"]
+    GATE --> EDGE["Static Export (out/) — Cloudflare Pages / Vercel"]
+    EDGE --> WKR["Isolated DuckDB-Wasm Web Worker (SELECT/WITH, LIMIT 500, SHA-256, 3000ms Guard)"]
+    LOCAL["Optional Local FastAPI Engine (127.0.0.1)"] -. "Live Mode" .-> EDGE
+```
+
+### Core Architectural Principles
+
+- **Stateless Public Repository:** No private legal entity names, real tax IDs, leads, or secrets are stored in this repository. Production deployments inject external legal configuration at runtime via `PORTAL_LEGAL_CONFIG_PATH` and `PORTAL_DEPLOY_ENV=commercial_prod`.
+- **Zero Pre-Consent Leakage:** `Inter` and `JetBrains Mono` fonts are self-hosted in `public/fonts/`, analytics defaults to Google Consent Mode v2 *deny-by-default* with a symmetric consent banner, and zero third-party network requests execute at runtime prior to consent.
+- **Isolated Web Worker Execution:** Client-side DuckDB-Wasm runs strictly inside a dedicated Web Worker with read-only `SELECT`/`WITH` enforcement, automatic `LIMIT 500` caps, `SHA-256` snapshot verification, and a `3000ms` execution watchdog.
+
+---
+
+## 2. Local Quickstart & Verification
+
 ```bash
-# 1. Validar snapshots & gate legal (em modo demo)
-python scripts/check_snapshot_budget.py
+# 1. Validate synthetic snapshot budget and legal readiness gates (demo mode)
+python scripts/check_snapshot_budget.py --snapshots-dir public/snapshots
 python scripts/verify_prod_legal_ready.py
 
-# 2. Instalar dependências Node e copiar ativos locais DuckDB-Wasm
+# 2. Install Node dependencies and bundle local DuckDB-Wasm assets
 npm ci
 
-# 3. Typecheck, build estático (out/) e suítes de testes
+# 3. Typecheck, static export build (out/), unit tests, and Playwright E2E/WCAG checks
 npm run typecheck
 npm run build
 npm run test:unit
 npm run test:e2e
 ```
 
-## Princípios Inegociáveis
-- **100% Stateless (`POP_T_154`):** nenhuma razão social privada, CNPJ real, lead ou segredo é armazenado neste repositório; em produção comercial, injete `PORTAL_LEGAL_CONFIG_PATH` + `PORTAL_DEPLOY_ENV=commercial_prod`.
-- **Zero Vazamento Pré-Consentimento (`POP_T_178`):** fontes `Inter` e `JetBrains Mono` auto-hospedadas em `public/fonts/`, Google Consent Mode v2 *deny-by-default*, Banner ANPD simétrico e zero requisições de terceiros em runtime.
-- **Worker Isolado (`POP_T_139`):** DuckDB-Wasm confinado em Web Worker com guard `SELECT`/`WITH`, `LIMIT 500`, verificação `SHA-256` e *watchdog* de `3000ms`.
+---
+
+## 3. Repository Map
+
+| Path | Purpose |
+| :--- | :--- |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | System architecture diagram and dual-sandbox security model |
+| [`docs/DEPLOY_CLOUDFLARE_PAGES.md`](docs/DEPLOY_CLOUDFLARE_PAGES.md) | Zero-cost static edge deployment guide (Cloudflare Pages / Vercel) |
+| [`docs/ASSET_LICENSES.md`](docs/ASSET_LICENSES.md) | Third-party font and visual asset license inventory |
+| [`scripts/`](scripts/) | Deterministic synthetic snapshot exporter, budget validator, and legal-readiness gate |
+| [`src/`](src/) & [`public/`](public/) | Next.js App Router application, DuckDB-Wasm Web Worker, PWA manifest, and self-hosted fonts |
+| [`tests/`](tests/) | Python gate tests, Vitest unit suite, and Playwright E2E + `axe-core` WCAG 2.2 AA accessibility suite |
