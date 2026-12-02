@@ -60,6 +60,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/#configurador" className="text-accent-violet hover:text-white">
                 Soluções P01..P10
               </Link>
+              <Link href="/#sandbox" className="text-accent-violet hover:text-white">
+                Sandbox SQL
+              </Link>
               <Link href="/#simulador" className="text-accent-violet hover:text-white">
                 Simulador
               </Link>

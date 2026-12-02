@@ -94,6 +94,8 @@ export class DuckDbWorkerEngine {
       const manifest = await this.loadManifest();
       const conn = await dbInstance.connect();
       try {
+        const extRepo = `${window.location.origin}/duckdb/extensions`;
+        await conn.query(`SET custom_extension_repository='${extRepo}'`).catch(() => undefined);
         await conn.query("SET memory_limit='256MB'").catch(() => undefined);
         for (const artifact of manifest.artifacts) {
           if (artifact.format !== "parquet_zstd") continue;
