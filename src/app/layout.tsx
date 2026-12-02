@@ -57,14 +57,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/" className="text-accent-violet hover:text-white">
                 Início
               </Link>
+              <Link href="/#configurador" className="text-accent-violet hover:text-white">
+                Soluções P01..P10
+              </Link>
+              <Link href="/#simulador" className="text-accent-violet hover:text-white">
+                Simulador
+              </Link>
+              <Link href="/#auditoria-expressa" className="text-accent-violet hover:text-white">
+                Auditoria 1h
+              </Link>
               <Link href="/privacidade/" className="text-accent-violet hover:text-white">
                 Privacidade
-              </Link>
-              <Link href="/termos/" className="text-accent-violet hover:text-white">
-                Termos
-              </Link>
-              <Link href="/reembolso/" className="text-accent-violet hover:text-white">
-                Reembolso
               </Link>
             </nav>
           </div>
