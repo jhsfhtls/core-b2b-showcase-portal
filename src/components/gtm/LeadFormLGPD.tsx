@@ -18,6 +18,10 @@ interface SubmissionReceipt {
 export function LeadFormLGPD({ selectedIds, policyVersion }: LeadFormLGPDProps) {
   const [name, setName] = useState("");
   const [corporateEmail, setCorporateEmail] = useState("");
+  const [companyOrCnpj, setCompanyOrCnpj] = useState("");
+  const [websiteUrl, setWebsiteUrl] = useState("");
+  const [urgency, setUrgency] = useState("");
+  const [budgetBand, setBudgetBand] = useState("");
   const [projectContext, setProjectContext] = useState("");
   const [honeypot, setHoneypot] = useState("");
   const [privacyAcknowledged, setPrivacyAcknowledged] = useState(false);
@@ -43,8 +47,13 @@ export function LeadFormLGPD({ selectedIds, policyVersion }: LeadFormLGPDProps) 
 
     const consentTimestampUtc = new Date().toISOString();
     const payload = {
+      intake_schema_version: "1.2.0",
       name: name.trim(),
       corporate_email: corporateEmail.trim(),
+      company_or_cnpj: companyOrCnpj.trim() || null,
+      website_url: websiteUrl.trim() || null,
+      urgency: urgency || null,
+      budget_band: budgetBand || null,
       project_context: projectContext.trim(),
       selected_products: selectedIds,
       consent_version: policyVersion,
@@ -80,6 +89,9 @@ export function LeadFormLGPD({ selectedIds, policyVersion }: LeadFormLGPDProps) 
         <p className="text-sm text-text-secondary">
           Seguindo o padrão POP_B_013, não realizamos PoCs gratuitas abertas. Começamos com uma Auditoria Expressa sem custo (30–45 min, zero código) para mapear perdas operacionais e entregamos o Documento de Visão Estratégica.
         </p>
+        <p className="text-xs text-text-secondary">
+          Informar empresa, CNPJ ou site (opcional) acelera o pré-diagnóstico público (POP_B_234) e alimenta diretamente o parecer de viabilidade pré-sessão.
+        </p>
         <div className="rounded-xl border border-[#8F7AA8] bg-void p-4 text-sm text-text-secondary">
           <p className="font-bold text-accent-mint">Sprint de Paid Discovery (14 dias)</p>
           <p className="mt-1">
@@ -107,6 +119,40 @@ export function LeadFormLGPD({ selectedIds, policyVersion }: LeadFormLGPDProps) 
           <span className="block text-sm font-semibold text-text-primary">E-mail corporativo *</span>
           <input type="email" required value={corporateEmail} onChange={(e) => setCorporateEmail(e.target.value)} className="mt-1.5 w-full rounded-lg border border-[#8F7AA8] bg-void px-3 py-2 text-sm text-text-primary" />
         </label>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block">
+            <span className="block text-sm font-semibold text-text-primary">Empresa ou CNPJ (opcional)</span>
+            <input type="text" value={companyOrCnpj} onChange={(e) => setCompanyOrCnpj(e.target.value)} placeholder="Nome ou 14 dígitos" className="mt-1.5 w-full rounded-lg border border-[#8F7AA8] bg-void px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary" />
+          </label>
+
+          <label className="block">
+            <span className="block text-sm font-semibold text-text-primary">Site ou LinkedIn (opcional)</span>
+            <input type="url" value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)} placeholder="https://suaempresa.com.br" className="mt-1.5 w-full rounded-lg border border-[#8F7AA8] bg-void px-3 py-2 text-sm text-text-primary placeholder:text-text-secondary" />
+          </label>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2">
+          <label className="block">
+            <span className="block text-sm font-semibold text-text-primary">Urgência (opcional)</span>
+            <select value={urgency} onChange={(e) => setUrgency(e.target.value)} className="mt-1.5 w-full rounded-lg border border-[#8F7AA8] bg-void px-3 py-2 text-sm text-text-primary">
+              <option value="">Não informado</option>
+              <option value="imediata">Imediata (&lt; 30 dias)</option>
+              <option value="30_90d">Curto prazo (30–90 dias)</option>
+              <option value="exploratoria">Exploratória</option>
+            </select>
+          </label>
+
+          <label className="block">
+            <span className="block text-sm font-semibold text-text-primary">Faixa estimada (opcional)</span>
+            <select value={budgetBand} onChange={(e) => setBudgetBand(e.target.value)} className="mt-1.5 w-full rounded-lg border border-[#8F7AA8] bg-void px-3 py-2 text-sm text-text-primary">
+              <option value="">A definir</option>
+              <option value="discovery_5_15k">Paid Discovery (R$ 5k–15k)</option>
+              <option value="growth_18_45k">Projeto Modular (R$ 18k–45k)</option>
+              <option value="enterprise_50k_plus">Enterprise (R$ 50k+)</option>
+            </select>
+          </label>
+        </div>
 
         <label className="block">
           <span className="block text-sm font-semibold text-text-primary">Contexto resumido (ERP, dor principal ou prazo)</span>
